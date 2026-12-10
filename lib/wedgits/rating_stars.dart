@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+
+class RatingStars extends StatelessWidget {
+  final double rating;
+  final double size;
+  const RatingStars({super.key, required this.rating, this.size = 14});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(5, (i) {
+        IconData icon;
+        if (rating >= i + 1) {
+          icon = Icons.star_rounded;
+        } else if (rating > i && rating < i + 1) {
+          icon = Icons.star_half_rounded;
+        } else {
+          icon = Icons.star_outline_rounded;
+        }
+        return Icon(icon, size: size, color: Colors.amber);
+      }),
+    );
+  }
+}
