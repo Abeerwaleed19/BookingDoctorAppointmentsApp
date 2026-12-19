@@ -325,22 +325,15 @@ class _BookingListState extends State<_BookingList> {
                             );
                           }
                           if (snapshot.data == true) {
-                            return Container(
-                              height: 48,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFF7F8FA),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: const Text(
-                                "Reviewed",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.green,
+                            return
+                              Expanded(
+                                child: ButtonWidget(
+                                  btnText: "Reviewed",
+                                  btnColor: Color(0xFFF7F8FA),
+                                  btnTextColor: Colors.green,
+                                  btnTextFontSize: 16,
                                 ),
-                              ),
-                            );
+                              );
                           }
 
                           return ButtonWidget(
