@@ -115,12 +115,7 @@ class ProfileScreen extends StatelessWidget {
                 icon: Icons.help_outline,
                 title: "Help and Support",
                 onTap: () => _push(
-                  context,
-                  InfoPage(
-                    title: "Help and Support",
-                    body:
-                        "Need help? Contact us at support@healthpal.app\n\nWe usually reply within 24 hours.",
-                  ),
+                  context, InfoPage(),
                 ),
               ),
               _item(
