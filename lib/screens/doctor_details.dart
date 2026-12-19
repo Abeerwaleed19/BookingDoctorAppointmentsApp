@@ -4,6 +4,7 @@ import '../model/review_model.dart';
 import '../network/doctor_service.dart';
 import '../network/favorite_service.dart';
 import '../wedgits/button_wedgit.dart';
+import '../wedgits/doctor_card.dart';
 import '../wedgits/rating_stars.dart';
 import 'book_appointment.dart';
 import 'reviews_screen.dart';
@@ -51,76 +52,8 @@ class _DoctorDetailsState extends State<DoctorDetails> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 children: [
-                  Container(
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.07),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(
-                            width: 100,
-                            child: Image.asset(doctor.image, fit: BoxFit.cover),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                spacing: 6,
-                                children: [
-                                  Text(
-                                    doctor.name,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  Text(
-                                    doctor.specialty,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xff4B5563),
-                                    ),
-                                  ),
-                                  Row(
-                                    spacing: 4,
-                                    children: [
-                                      Icon(
-                                        Icons.location_on_outlined,
-                                        size: 13,
-                                        color: Color(0xff4B5563),
-                                      ),
-                                      Expanded(
-                                        child: Text(
-                                          doctor.hospitalName,
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                            color: Color(0xff4B5563),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  DoctorCard(
+                    doctor: doctor,
                   ),
                   SizedBox(height: 20),
                   Row(
