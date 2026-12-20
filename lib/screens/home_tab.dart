@@ -13,7 +13,6 @@ import 'home_banner.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -162,7 +161,36 @@ class HomeTab extends StatelessWidget {
             SizedBox(height: 16),
             HomeBanner(),
             SizedBox(height: 20),
-            _SectionTitle(title: "Categories"),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Categories",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AllDoctors(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    "See All",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             SizedBox(height: 12),
             GridView.count(
               crossAxisCount: 4,
@@ -215,17 +243,37 @@ class HomeTab extends StatelessWidget {
                 );
               }).toList(),
             ),
-            SizedBox(height: 20),
-            _SectionTitle(
-              title: "Medical Hospitals",
-              onSeeAll: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => AllHospitals()),
-                );
-              },
+            SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Medical Hospitals",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AllHospitals(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    "See All",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ),
+              ],
             ),
-
             SizedBox(height: 12),
             StreamBuilder<List<HospitalModel>>(
               stream: HospitalService.hospitals(),
@@ -250,7 +298,8 @@ class HomeTab extends StatelessWidget {
                     itemCount: hospitals.length,
                     separatorBuilder: (_, __) => SizedBox(width: 12),
                     itemBuilder: (context, index) {
-                      return HospitalCard(
+                      return
+                        HospitalCard(
                         hospital: hospitals[index],
                         width: 240,
                         onTap: () {
@@ -275,43 +324,3 @@ class HomeTab extends StatelessWidget {
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  final String title;
-  final VoidCallback? onSeeAll;
-  const _SectionTitle({required this.title, this.onSeeAll});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: Colors.black,
-          ),
-        ),
-        GestureDetector(
-          onTap:
-              onSeeAll ??
-              () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => AllDoctors()),
-                );
-              },
-          child: Text(
-            "See All",
-            style: TextStyle(
-              fontSize: 15,
-              color: Color(0xff6B7280),
-              fontWeight: FontWeight(500),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
