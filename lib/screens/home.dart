@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// import '../network/seed_service.dart';
+import '../network/seed_service.dart';
 import 'home_tab.dart';
 import 'map_screen.dart';
 import 'my_bookings.dart';
@@ -16,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-  // SeedService.seedIfEmpty();
+  SeedService.seedIfEmpty();
   }
   @override
   Widget build(BuildContext context) {
